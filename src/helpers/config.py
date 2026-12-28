@@ -3,7 +3,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-
     APP_NAME: str
     APP_VERSION: str
     OPENAI_API_KEY: str
@@ -14,6 +13,23 @@ class Settings(BaseSettings):
 
     MONGO_URI: str
     MONGO_DB_NAME: str
+
+    GENERATION_BACKEND: str
+    EMBEDDING_BACKEND: str
+
+    OPENAI_API_KEY: str = None
+    COHERE_API_KEY: str = None
+    OPENAI_API_URL: str = None
+
+    GENERATION_MODEL_ID: str = None
+    EMBEDDING_MODEL_ID: str = None
+    EMBEDDING_MODEL_SIZE: int = None
+
+    INPUT_DEFAULT_MAX_CHARACTERS: int = None
+    GENERATION_DEFAULT_MAX_TOKENS: int = None
+    GENERATION_DEFAULT_TEMPERATURE: float = None
+
+    
 
     model_config = SettingsConfigDict(
         env_file=".env",
